@@ -133,7 +133,7 @@ $sans: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 
   .highlight {
     &,
     .w,
-    span {
+    span[class] {
       color: #b4b4b4;
       background-color: transparent;
     }
@@ -146,25 +146,25 @@ $sans: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 
       color: var(--highlight-lineno-color);
     }
 
-    :is(.c, .ch, .cd, .cm, .cpf, .c1, .cs, .gp) {
+    span:is(.c, .ch, .cd, .cm, .cpf, .c1, .cs, .gp) {
       color: #7d7d7d;
     }
 
-    :is(.s, .sb, .sc, .dl, .sd, .s2, .sh, .sx, .s1, .sr, .ss, .si, .se) {
+    span:is(.s, .sb, .sc, .dl, .sd, .s2, .sh, .sx, .s1, .sr, .ss, .si, .se) {
       color: #979797;
     }
 
-    :is(.k, .kn, .kp, .kr, .kc, .kt, .kd, .nt, .cp, .ow, .gh) {
+    span:is(.k, .kn, .kp, .kr, .kc, .kt, .kd, .nt, .cp, .ow, .gh) {
       color: #ececec;
       font-weight: 600;
     }
 
-    :is(.gd, .err) {
+    span:is(.gd, .err) {
       color: #7d7d7d;
       text-decoration: line-through;
     }
 
-    .gi {
+    span.gi {
       color: #ececec;
     }
   }
@@ -271,10 +271,35 @@ mjx-container,
 }
 
 /* links: underline carries what color used to */
-a:hover,
-footer a:hover {
-  color: #f1f1f1 !important;
-  border-bottom-color: #f1f1f1 !important;
+:root {
+  a:hover,
+  #page-category a:hover,
+  #page-tag a:hover,
+  #access-lastmod a:hover,
+  #search-results a:hover,
+  #topbar #breadcrumb a:hover,
+  .post-tail-wrapper .license-wrapper > a:hover,
+  .post-edit > a:hover,
+  .post-meta a:not([class]):hover,
+  .content a:not(.img-link):hover,
+  footer a:hover {
+    color: #f1f1f1 !important;
+    border-bottom-color: #f1f1f1 !important;
+  }
+}
+
+/* leftovers of the theme that still carry a hue */
+.form-control:focus,
+.nav-link:focus-visible {
+  border-color: var(--muted) !important;
+  box-shadow: 0 0 0 1px var(--muted) !important;
+}
+
+#search-results > article i,
+.content a.popup + em,
+.pagination .page-item.disabled .page-link,
+.category-trigger {
+  color: var(--muted) !important;
 }
 
 .btn.btn-outline-primary:not(.disabled):hover {
@@ -303,29 +328,31 @@ article img,
 }
 
 /* home: posts divided by single rules */
-#post-list {
+#post-list,
+.post-rows {
   border-bottom: 1px solid var(--rule);
 }
+
 
 .post-row {
   display: grid;
   grid-template-columns: 6.5rem minmax(0, 1fr);
   gap: 0.75rem 1.5rem;
-  padding: 1.75rem 0;
+  padding: 1.5rem 0;
   border-top: 1px solid var(--rule);
 
   .post-row-meta {
     display: flex;
     flex-direction: column;
     padding-top: 0.2rem;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     line-height: 1.6;
     color: var(--muted);
   }
 
   h2 {
     margin: 0 0 0.5rem;
-    font-size: 1.3rem;
+    font-size: 1.15rem;
     line-height: 1.35;
     color: var(--ink);
   }
@@ -333,14 +360,15 @@ article img,
   p {
     margin: 0;
     overflow: hidden;
-    font-size: 0.95rem;
+    font-size: 0.875rem;
     text-overflow: ellipsis;
     white-space: nowrap;
     color: var(--muted);
   }
 
   &:hover {
-    border-color: var(--rule) !important;
+    border-top-color: var(--rule) !important;
+    border-bottom: 0 !important;
 
     h2 {
       color: #ffffff;
@@ -357,7 +385,7 @@ article img,
     }
 
     h2 {
-      font-size: 1.3rem;
+      font-size: 1.12rem;
     }
   }
 }
@@ -392,5 +420,98 @@ article img,
   &.active a.nav-link {
     font-weight: 600;
     color: #b4b4b4;
+  }
+}
+
+/* category and tag pages: a compact version of the home list */
+#page-category,
+#page-tag {
+  h1 {
+    margin-bottom: 1.25rem;
+    font-size: 1.3rem;
+  }
+
+  .count {
+    margin-left: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .post-row {
+    gap: 0.15rem 1.25rem;
+    align-items: baseline;
+    padding: 0.8rem 0;
+
+    &:hover {
+      margin-bottom: 0;
+    }
+
+    .post-row-meta {
+      padding: 0;
+      font-size: 0.75rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.45;
+      letter-spacing: -0.035em;
+    }
+  }
+}
+
+/* split two-line titles evenly instead of breaking inside "k-way" */
+.post-row h2 {
+  text-wrap: balance;
+}
+
+/* categories, tags, archives: one step smaller than the theme */
+main:has(.categories, #tags, #archives) .dynamic-title {
+  font-size: 1.5rem;
+}
+
+.categories {
+  font-size: 0.9rem;
+
+  .card-header a,
+  .list-group-item a {
+    font-size: 0.95rem;
+  }
+
+  .text-muted.small {
+    font-size: 0.8rem !important;
+  }
+}
+
+#tags .tag {
+  font-size: 0.9rem;
+}
+
+#archives {
+  .year {
+    font-size: 1.2rem;
+
+    /* keep the dot centered on the line, whatever the width of the year */
+    &::after {
+      position: absolute;
+      top: 18px;
+      left: 75px;
+      transform: translateY(-50%);
+    }
+  }
+
+  ul {
+    letter-spacing: inherit;
+  }
+
+  ul li {
+    font-size: 0.95rem;
+  }
+
+  .date.month,
+  .date.day {
+    font-size: 0.8rem;
   }
 }

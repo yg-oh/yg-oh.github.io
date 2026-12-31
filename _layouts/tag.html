@@ -1,0 +1,24 @@
+---
+layout: page
+# Same list as the home page, without the summary line
+---
+
+{% include lang.html %}
+
+<div id="page-tag">
+  <h1>
+    {{ page.title }}
+    <span class="count">{{ page.posts | size }}</span>
+  </h1>
+
+  <div class="post-rows">
+    {% for post in page.posts %}
+      <a href="{{ post.url | relative_url }}" class="post-row">
+        <div class="post-row-meta">
+          {% include datetime.html date=post.date lang=lang %}
+        </div>
+        <h2>{{ post.title }}</h2>
+      </a>
+    {% endfor %}
+  </div>
+</div>
