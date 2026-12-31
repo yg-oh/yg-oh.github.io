@@ -1,0 +1,303 @@
+---
+---
+
+$sans: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}',
+  $font-family-base: $sans,
+  $font-family-heading: $sans,
+  $radius-sm: 0px,
+  $radius-lg: 0px
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* ---------- ygoh: achromatic dark (every color has zero saturation) ---------- */
+
+:root[data-bs-theme='dark'] {
+  --paper: #1c1c1c;
+  --raise: #232323;
+  --rule: #444444;
+  --hair: #303030;
+  --ink: #d3d3d3;
+  --ink-2: #ababab;
+  --muted: #868686;
+
+  --bs-body-bg: var(--paper);
+  --bs-body-color: var(--ink-2);
+  --bs-link-color-rgb: 211, 211, 211;
+  --bs-link-hover-color-rgb: 241, 241, 241;
+  --bs-focus-ring-color: rgb(134 134 134 / 35%);
+
+  --main-bg: var(--paper);
+  --mask-bg: #444444;
+  --main-border-color: var(--hair);
+
+  --text-color: var(--ink-2);
+  --text-muted-color: var(--muted);
+  --text-muted-highlight-color: var(--ink-2);
+  --heading-color: var(--ink);
+  --label-color: var(--ink-2);
+  --blockquote-border-color: var(--rule);
+  --blockquote-text-color: var(--muted);
+  --link-color: var(--ink);
+  --link-underline-color: #6a6a6a;
+  --button-bg: var(--paper);
+  --btn-border-color: var(--rule);
+  --btn-backtotop-border-color: var(--rule);
+  --card-header-bg: var(--raise);
+  --checkbox-color: var(--muted);
+  --checkbox-checked-color: var(--ink);
+  --img-bg: var(--raise);
+  --shimmer-bg: linear-gradient(90deg, transparent 0%, rgb(68 68 68 / 40%) 50%, transparent 100%);
+  --menu-bg: var(--paper);
+  --menu-border-color: var(--rule);
+  --menu-shadow-color: transparent;
+  --menu-active-color: var(--ink);
+  --menu-highlight-bg: var(--raise);
+
+  --site-title-color: var(--ink);
+  --site-subtitle-color: var(--muted);
+  --sidebar-bg: var(--paper);
+  --sidebar-border-color: var(--rule);
+  --sidebar-muted-color: var(--muted);
+  --sidebar-active-color: var(--ink);
+  --sidebar-hover-bg: var(--raise);
+  --sidebar-btn-bg: var(--paper);
+  --sidebar-btn-color: var(--muted);
+  --avatar-border-color: var(--rule);
+
+  --topbar-bg: rgb(28 28 28 / 88%);
+  --search-border-color: var(--rule);
+  --search-icon-color: var(--muted);
+  --input-focus-border-color: var(--muted);
+
+  --post-list-text-color: var(--ink-2);
+  --btn-paginator-hover-color: var(--raise);
+
+  --toc-highlight: #f1f1f1;
+  --toc-popup-border-color: var(--rule);
+  --tag-hover: #333333;
+  --tb-odd-bg: var(--paper);
+  --tb-even-bg: #212121;
+  --tb-border-color: var(--hair);
+  --footnote-target-bg: #3a3a3a;
+  --btn-share-color: var(--muted);
+  --btn-share-hover-color: var(--ink);
+  --card-bg: var(--paper);
+  --card-hover-bg: var(--raise);
+  --card-shadow: 0 0 0 1px var(--rule);
+  --kbd-wrap-color: var(--rule);
+  --kbd-text-color: var(--ink);
+  --kbd-bg-color: var(--raise);
+
+  --prompt-text-color: var(--ink-2);
+  --prompt-tip-bg: var(--raise);
+  --prompt-tip-icon-color: var(--muted);
+  --prompt-info-bg: var(--raise);
+  --prompt-info-icon-color: var(--muted);
+  --prompt-warning-bg: #2c2c2c;
+  --prompt-warning-icon-color: var(--ink);
+  --prompt-danger-bg: #363636;
+  --prompt-danger-icon-color: #f1f1f1;
+
+  --tag-border: var(--rule);
+  --tag-shadow: transparent;
+  --dash-color: var(--rule);
+  --search-tag-bg: var(--raise);
+  --categories-border: var(--hair);
+  --categories-hover-bg: var(--raise);
+  --categories-icon-hover-color: var(--ink);
+  --timeline-node-bg: var(--muted);
+  --timeline-color: var(--rule);
+
+  --language-border-color: var(--hair);
+  --highlight-bg-color: #161616;
+  --highlighter-rouge-color: var(--ink);
+  --highlight-lineno-color: #6a6a6a;
+  --inline-code-bg: #292929;
+  --code-color: var(--ink-2);
+  --code-header-text-color: var(--muted);
+  --code-header-muted-color: #353535;
+  --code-header-icon-color: #6a6a6a;
+  --clipboard-checked-color: #f1f1f1;
+  --filepath-text-color: var(--ink);
+
+  /* code: told apart by lightness and weight, never by hue */
+  .highlight {
+    &,
+    .w,
+    span {
+      color: #b4b4b4;
+      background-color: transparent;
+    }
+
+    & {
+      background-color: var(--highlight-bg-color);
+    }
+
+    .lineno {
+      color: var(--highlight-lineno-color);
+    }
+
+    :is(.c, .ch, .cd, .cm, .cpf, .c1, .cs, .gp) {
+      color: #7d7d7d;
+    }
+
+    :is(.s, .sb, .sc, .dl, .sd, .s2, .sh, .sx, .s1, .sr, .ss, .si, .se) {
+      color: #979797;
+    }
+
+    :is(.k, .kn, .kp, .kr, .kc, .kt, .kd, .nt, .cp, .ow, .gh) {
+      color: #ececec;
+      font-weight: 600;
+    }
+
+    :is(.gd, .err) {
+      color: #7d7d7d;
+      text-decoration: line-through;
+    }
+
+    .gi {
+      color: #ececec;
+    }
+  }
+
+  #archives li:nth-child(odd) {
+    background-image: none;
+  }
+}
+
+body {
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+kbd,
+pre,
+code,
+samp,
+#topbar-title,
+#archives .date,
+.pagination .page-link,
+#tags .tag {
+  font-family: $sans !important;
+}
+
+#archives,
+#tags .tag,
+.categories {
+  letter-spacing: -0.035em !important;
+}
+
+.toc-link:not(.is-active-link) {
+  color: var(--muted) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+/* square corners, 1px rules, no shadows */
+#sidebar {
+  border-right: 1px solid var(--hair);
+
+  .site-title {
+    font-weight: 700;
+    letter-spacing: -0.05em;
+  }
+
+  .site-subtitle {
+    font-style: normal !important;
+  }
+
+  ul li.nav-item a.nav-link,
+  .sidebar-bottom > a {
+    border-radius: 0;
+  }
+
+  #avatar {
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+}
+
+#search {
+  border-radius: 0;
+}
+
+#back-to-top,
+.tag,
+.post-tag,
+.categories,
+.categories .card-header,
+.category-trigger,
+.pagination .page-link,
+.btn,
+.card,
+.popover,
+.tooltip-inner,
+.toast,
+#toc-bar,
+#toc-popup,
+#toc-solo-trigger,
+#access-lastmod a,
+mjx-container,
+.preview-img,
+.preview-img img {
+  border-radius: 0 !important;
+}
+
+#archives .year::after,
+#archives a::before {
+  box-shadow: none !important;
+}
+
+.table-wrapper > table thead {
+  border-bottom-color: var(--ink-2) !important;
+}
+
+/* links: underline carries what color used to */
+a:hover,
+footer a:hover {
+  color: #f1f1f1 !important;
+  border-bottom-color: #f1f1f1 !important;
+}
+
+.btn.btn-outline-primary:not(.disabled):hover {
+  border-color: var(--muted) !important;
+}
+
+.disabled {
+  color: #6a6a6a !important;
+}
+
+.categories .text-muted,
+.categories i {
+  color: var(--muted) !important;
+}
+
+::selection {
+  background: #d3d3d3;
+  color: #1c1c1c;
+}
+
+/* images are gray in the page; the enlarged view keeps the original colors */
+#avatar img,
+article img,
+#post-list img {
+  filter: grayscale(1);
+}
