@@ -1,5 +1,6 @@
 ---
 title: 2021 국가직 7급 데이터베이스론 25번 문제 출제 오류 (k-way merge)
+description: "공식 정답은 96회지만, 합병은 한 번이면 끝나서 64회가 맞다."
 categories: [DB, 7th-civil-exam]
 tags: [db, 7th-civil-exam, analysis, error]
 math: true

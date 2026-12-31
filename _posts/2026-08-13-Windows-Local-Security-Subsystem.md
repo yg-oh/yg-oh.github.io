@@ -1,5 +1,6 @@
 ---
 title: "Windows 인증 구성요소: LSA / SAM / SRM"
+description: "LSA는 인증 검증, SAM은 계정 저장, SRM은 접근 허용 결정."
 categories: [IS]
 tags: [is, summary]
 ---

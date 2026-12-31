@@ -1,5 +1,6 @@
 ---
 title: 2012 국가직 7급 데이터베이스론 19번 문제 출제 오류 (REVOKE GRANT OPTION)
+description: "공식 정답은 2번뿐이지만, 원서 기준으로는 4번도 옳지 않다."
 categories: [DB, 7th-civil-exam]
 tags: [db, 7th-civil-exam, analysis, error]
 ---
