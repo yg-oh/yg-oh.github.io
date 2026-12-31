@@ -467,8 +467,8 @@ article img,
   text-wrap: balance;
 }
 
-/* categories, tags, archives: one step smaller than the theme */
-main:has(.categories, #tags, #archives) .dynamic-title {
+/* menu pages (categories, tags, archives, about): one step smaller than the theme */
+main .dynamic-title {
   font-size: 1.5rem;
 }
 
@@ -514,4 +514,13 @@ main:has(.categories, #tags, #archives) .dynamic-title {
   .date.day {
     font-size: 0.8rem;
   }
+}
+
+#sidebar .site-title {
+  font-size: 1.5rem;
+}
+
+/* plain text pages in the menu (about) */
+main .dynamic-title + .content > p {
+  font-size: 0.95rem;
 }
